@@ -1,0 +1,219 @@
+/* TOEIC v4 — Elev8-inspired rose theme */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+:root{
+  /* Base — monochromatic rose palette */
+  --bg:#fdf0f5; --bg2:#f8e4ed; --surface:#fff;
+  --line:rgba(190,80,140,.12);
+  /* Typography */
+  --fg:#3d1335; --muted:#b07ca0;
+  /* Accent */
+  --accent:#dd5da2; --accent-hover:#c94d8f; --accent-soft:rgba(221,93,162,.10);
+  --accent-glow:rgba(221,93,162,.25);
+  /* Feedback */
+  --ok:#16a34a; --bad:#dc2626; --warn:#d97706;
+  --ok-bg:#dcfce7; --bad-bg:#fee2e2;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);
+  color:var(--fg);font-family:'Outfit',sans-serif;line-height:1.55;min-height:100vh}
+body{padding:18px 16px 64px}
+.wrap{max-width:720px;margin:0 auto}
+
+/* ─── Topbar ─── */
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.topbar a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;
+  letter-spacing:.03em;transition:color .15s}
+.topbar a:hover{color:var(--fg)}
+.topbar a.active{color:var(--accent);font-weight:700}
+.topbar .logo{font-weight:800;letter-spacing:.08em;color:var(--fg);
+  text-decoration:none;font-size:15px}
+.topbar .logo small{color:var(--accent);font-size:9.5px;letter-spacing:.2em;
+  text-transform:uppercase;display:block;margin-top:1px;font-weight:600}
+.topbar nav{display:flex;gap:16px}
+
+/* ─── Cards ─── */
+.card{background:var(--surface);border:1px solid var(--line);
+  border-radius:20px;padding:20px;margin-bottom:14px;
+  box-shadow:0 2px 12px rgba(190,80,140,.06)}
+.card.hero{background:linear-gradient(135deg,#f8e4ed 0%,#edd5e6 50%,#e8d0ea 100%);
+  border:none;position:relative;overflow:hidden}
+.card.hero .score-sub{color:#9b6b8e}
+.card.hero .eyebrow{color:#b0487e}
+.card.success{background:var(--ok-bg);border-color:var(--ok)}
+.card.warn{background:#fef9ee;border-color:var(--warn)}
+.card.bad{background:var(--bad-bg);border-color:var(--bad)}
+
+/* ─── Typography ─── */
+h1{font-size:22px;margin:0 0 6px;font-weight:700;letter-spacing:.5px;line-height:1.25}
+h2{font-size:18px;margin:0 0 8px;font-weight:600}
+h3{font-size:14px;margin:0 0 6px;font-weight:600;color:var(--fg)}
+h4{font-size:11px;margin:10px 0 6px;color:var(--muted);
+  letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+p{margin:6px 0;color:#6d4060;font-size:13.5px;line-height:1.65}
+.muted{color:var(--muted);font-size:12.5px}
+.eyebrow{font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--accent);font-weight:700;margin-bottom:6px}
+
+/* ─── Difficulty badge ─── */
+.diff-badge{display:inline-block;padding:2px 9px;border-radius:20px;
+  font-size:10.5px;font-weight:700;letter-spacing:.02em}
+
+/* ─── Buttons ─── */
+.btn{display:inline-flex;align-items:center;justify-content:center;
+  padding:12px 24px;border:none;cursor:pointer;
+  font-weight:600;font-size:14px;border-radius:9999px;
+  background:var(--surface);color:var(--fg);
+  text-decoration:none;text-align:center;font-family:inherit;line-height:1.2;
+  transition:all .2s;letter-spacing:.02em}
+.btn:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(190,80,140,.15)}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--muted);
+  border:1.5px solid var(--line)}
+.btn.ghost:hover{color:var(--accent);border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:#fff;
+  box-shadow:0 4px 20px var(--accent-glow)}
+.btn.primary:hover{background:var(--accent-hover);
+  box-shadow:0 6px 24px rgba(221,93,162,.35)}
+.btn.danger{background:var(--bad);color:#fff}
+.btn.full{display:flex;width:100%}
+
+/* ─── Grid + layout ─── */
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row.between{justify-content:space-between}
+.grid{display:grid;gap:10px}
+.grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:560px){
+  .grid.cols-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* ─── Stat widgets ─── */
+.stat-box{background:var(--bg2);border-radius:16px;padding:12px 14px}
+.stat-box .label{font-size:10px;color:var(--muted);letter-spacing:.08em;
+  text-transform:uppercase;margin-bottom:4px;font-weight:600}
+.stat-box .value{font-size:22px;font-weight:800;color:var(--fg);line-height:1.1}
+.stat-box .value small{font-size:11px;color:var(--muted);font-weight:500}
+
+/* ─── Question UI ─── */
+.q-card{background:var(--surface);color:var(--fg);padding:18px 20px;
+  border-radius:20px;margin-bottom:12px;border:1px solid var(--line);
+  box-shadow:0 2px 12px rgba(190,80,140,.06)}
+.q-card .q-meta{font-size:11px;color:var(--muted);margin-bottom:8px;
+  display:flex;gap:8px;align-items:center;font-weight:500}
+.q-card .q-text{font-size:16px;line-height:1.7;color:var(--fg);
+  margin:8px 0 16px;font-weight:500}
+.q-card .q-text .blank{display:inline-block;min-width:60px;padding:0 8px;
+  border-bottom:2px dashed var(--accent);color:var(--accent);
+  text-align:center;margin:0 4px}
+
+.opt-list{display:grid;gap:8px}
+.opt{padding:13px 18px;background:var(--bg);border:1.5px solid var(--line);
+  border-radius:14px;cursor:pointer;font-size:14.5px;line-height:1.5;
+  color:var(--fg);text-align:left;font-family:inherit;width:100%;
+  transition:all .15s;font-weight:500}
+.opt:hover:not(.correct):not(.wrong){background:var(--bg2);border-color:var(--accent);
+  transform:translateY(-1px)}
+.opt.correct{background:var(--ok-bg);border-color:var(--ok);color:#166534;
+  pointer-events:none}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad);color:#991b1b;
+  pointer-events:none}
+.opt.disabled{pointer-events:none;opacity:.5}
+.opt-letter{display:inline-flex;align-items:center;justify-content:center;
+  width:24px;height:24px;border-radius:50%;
+  background:var(--bg2);text-align:center;font-size:12px;
+  font-weight:700;margin-right:10px;color:var(--muted)}
+.opt.correct .opt-letter{background:var(--ok);color:#fff}
+.opt.wrong .opt-letter{background:var(--bad);color:#fff}
+
+/* Explanation panel */
+.q-explain{margin-top:14px;padding:14px 16px;background:#f0fdf4;
+  border-left:3px solid var(--ok);border-radius:0 12px 12px 0;
+  font-size:13px;color:#14532d;line-height:1.65;display:none}
+.q-explain.wrong{background:#fef2f2;border-color:var(--bad);color:#7f1d1d}
+.q-explain.show{display:block}
+.q-translation{margin-top:8px;font-size:12.5px;color:#6d4060;font-style:italic}
+.q-vocab{margin-top:8px;font-size:12px;color:#6d4060}
+.q-vocab span{margin-right:12px}
+
+/* ─── Progress bar ─── */
+.pbar{height:5px;background:var(--bg2);border-radius:99px;overflow:hidden}
+.pbar .fill{height:100%;background:linear-gradient(90deg,#dd5da2,#e88bc0);
+  border-radius:99px;transition:width .4s ease}
+
+/* ─── Score display ─── */
+.score-hero{text-align:center;padding:24px 0}
+.score-number{font-size:72px;font-weight:900;line-height:1;color:var(--accent);
+  letter-spacing:-2px}
+.card.hero .score-number{color:#a03070;text-shadow:0 2px 20px rgba(160,48,112,.2)}
+.score-sub{font-size:14px;color:var(--muted);margin-top:8px;font-weight:500}
+.score-sub span{margin:0 8px}
+.score-delta{font-size:18px;font-weight:800;opacity:0;transition:opacity .3s;
+  position:absolute;pointer-events:none}
+.score-delta.positive{color:var(--ok)}
+.score-delta.negative{color:var(--bad)}
+.score-delta.show{opacity:1}
+
+/* ─── Quiz top bar (in-session) ─── */
+.quiz-topbar{display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:8px;padding:6px 0}
+.quiz-topbar .progress-label{font-size:13px;font-weight:700;color:var(--muted)}
+.quiz-topbar .live-score{font-size:20px;font-weight:800;color:var(--accent)}
+
+/* ─── Score trend chart ─── */
+.trend-chart-wrap{background:var(--surface);border-radius:16px;
+  padding:12px 16px;margin-bottom:14px;border:1px solid var(--line);
+  box-shadow:0 2px 8px rgba(190,80,140,.04)}
+.trend-chart-wrap .chart-header{display:flex;justify-content:space-between;
+  align-items:center;margin-bottom:8px}
+.trend-chart-wrap .chart-label{font-size:10px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.trend-chart-wrap .chart-value{font-size:13px;font-weight:700;color:var(--accent)}
+.trend-chart svg{width:100%;height:80px;overflow:visible}
+.trend-line{fill:none;stroke:var(--accent);stroke-width:2.5;
+  stroke-linecap:round;stroke-linejoin:round}
+.trend-area{fill:url(#trendGrad);opacity:.3}
+.trend-dot{fill:var(--accent);stroke:var(--surface);stroke-width:2}
+.trend-dot.latest{fill:var(--accent);stroke:var(--accent);
+  filter:drop-shadow(0 0 6px var(--accent-glow))}
+.trend-grid-line{stroke:var(--line);stroke-width:1;stroke-dasharray:4 4}
+
+/* ─── Session summary ─── */
+.summary-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+.summary-stat{background:var(--bg);border-radius:16px;padding:14px;text-align:center}
+.summary-stat .num{font-size:26px;font-weight:800;color:var(--fg)}
+.summary-stat .lbl{font-size:10px;color:var(--muted);text-transform:uppercase;
+  letter-spacing:.08em;font-weight:600;margin-top:2px}
+
+/* ─── Filter chips ─── */
+.chip-group{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{padding:8px 18px;border-radius:9999px;font-size:12px;font-weight:600;
+  background:var(--bg);border:1.5px solid var(--line);color:var(--muted);
+  cursor:pointer;transition:all .2s;letter-spacing:.02em}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#fff;
+  box-shadow:0 2px 12px var(--accent-glow)}
+.chip.disabled{opacity:.4;cursor:not-allowed}
+
+/* ─── Session list ─── */
+.session-item{display:flex;justify-content:space-between;align-items:center;
+  padding:12px 0;border-bottom:1px solid var(--line)}
+.session-item:last-child{border-bottom:none}
+.session-item .date{font-size:12px;color:var(--muted);font-weight:500}
+.session-item .delta{font-size:14px;font-weight:700}
+.session-item .delta.up{color:var(--ok)}
+.session-item .delta.down{color:var(--bad)}
+
+/* ─── Pills ─── */
+.pill{display:inline-block;padding:3px 12px;border-radius:9999px;font-size:11px;
+  font-weight:600;letter-spacing:.03em;background:var(--accent-soft);color:var(--accent)}
+.pill.ok{background:rgba(22,163,74,.1);color:#16a34a}
+.pill.warn{background:rgba(217,119,6,.1);color:#d97706}
+.pill.bad{background:rgba(220,38,38,.1);color:#dc2626}
+
+footer{margin-top:32px;padding-top:18px;border-top:1px solid var(--line);
+  font-size:11px;color:var(--muted);text-align:center}
+
+.hidden{display:none !important}

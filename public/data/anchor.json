@@ -1,0 +1,30 @@
+{
+  "test_number": "418",
+  "test_date": "2026-03-07",
+  "scores": {
+    "listening": 310,
+    "reading": 220,
+    "total": 530
+  },
+  "part_accuracy": {
+    "P1_photographs": 83,
+    "P2_question_response": 72,
+    "P3_conversations": 44,
+    "P4_short_talks": 77,
+    "P5_incomplete_sentences": 47,
+    "P6_text_completion": 63,
+    "P7A_single_passage": 76,
+    "P7B_multi_passage": 24
+  },
+  "interpretation": {
+    "strengths": ["P1 photographs", "P4 short talks", "P7A single passage", "P2 question response"],
+    "critical_weaknesses": [
+      "P7B multi-passage reading (24%) — biggest single drag",
+      "P3 conversations (44%) — pacing / multi-speaker tracking",
+      "P5 grammar (47%) — foundational gap"
+    ],
+    "L_R_gap": 90,
+    "next_target_band": "650-700"
+  },
+  "source_file": "/Users/miru/Desktop/パフォーマンス｜TOEIC Listening & Reading Test｜IIBC.mhtml"
+}
